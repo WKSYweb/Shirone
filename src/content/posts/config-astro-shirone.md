@@ -58,9 +58,9 @@ Shirone 要求必需至少配置 `src/config/siteConfig.ts`。
 ```yaml
 ---
 title: "Astro Shiroe 配置、迁移及优化"
-published: 2026-11.21
+published: 2026-11-21
 description: ""
-tags: ["Astro,改造,服务器"]
+tags: ["Astro","改造","服务器"]
 category: "改造"
 draft: false
 ---
