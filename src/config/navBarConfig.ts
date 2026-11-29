@@ -179,8 +179,8 @@ const defaultNavBarConfig: NavBarConfig = {
 			],
 		},
 		{
-			name: "网盘",
-			url: "https://pan.sssr7844.cc.cd/",
+			name: "状态监视",
+			url: "https://uptime.sssr7844.qzz.io/",
 			icon: "material-symbols:cloud-outline",
 			external: true,
 		},
