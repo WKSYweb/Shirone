@@ -2,7 +2,7 @@
 title: "我们为什么需要静态化？"
 published: 2026-12-12
 description: "作者将网站迁移到 Astro 后，从性能、成本、安全与可扩展性角度分析静态化的优势，并对比动态网站和无服务器架构，分享基于 Vercel、Twikoo 与 Cloudflare 的动静共存实践。"
-tags: ["Astro","静态化","服务器"]
+tags: ["Astro","静态化","服务器","论述"]
 category: "改造"
 draft: false
 ---
