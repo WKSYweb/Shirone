@@ -1,7 +1,7 @@
 ---
 title: "搭建自己的基岩版Minecraft服务器"
 published: 2026-08-12
-description: "从Arch系Nyarch下载松散文件起步，改`server.properties`踩坑`online-mode`与视距参数，内网联机验证无误后，不指望ISP公网IP，转投ChmlFrp内网穿透选深圳节点。曾在老GXDE"
+description: "本文是一篇基岩版 Minecraft 服务器搭建教程，介绍从官网下载基岩版专用服务端、修改 server.properties 关键参数，到内网测试和公网映射的完整流程。作者以 Nyarch Linux 为例，说明 Arch Linux 下游系统也可运行服务端，并演示如何配置服务器名称、游戏模式、端口、正版验证、视距与反作弊等选项；内网联机正常后，再使用 ChmlFrp 做内网穿透，让朋友通过公网加入。适合想自建基岩版 MC 服务器、与好友联机的玩家参考。"
 tags: ["Linux", "Minecraft", "基岩版", "服务器"]
 category: "我的世界"
 draft: false
