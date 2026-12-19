@@ -141,43 +141,7 @@ const defaultNavBarConfig: NavBarConfig = {
 	links: [
 		LinkPresets.Home,
 		LinkPresets.Archive,
-		{
-			name: "分类目录",
-			icon: "material-symbols:folder-outline-rounded",
-			children: [
-				LinkPresets.Categories,
-				{
-					name: "自由开源",
-					url: "/archive/?category=自由开源",
-					icon: "material-symbols:folder-outline-rounded",
-				},
-				{
-					name: "技术之外",
-					url: "/archive/?category=技术之外",
-					icon: "material-symbols:folder-outline-rounded",
-				},
-				{
-					name: "兼容性",
-					url: "/archive/?category=兼容性",
-					icon: "material-symbols:folder-outline-rounded",
-				},
-				{
-					name: "改造",
-					url: "/archive/?category=改造",
-					icon: "material-symbols:folder-outline-rounded",
-				},
-				{
-					name: "我的世界",
-					url: "/archive/?category=我的世界",
-					icon: "material-symbols:folder-outline-rounded",
-				},
-				{
-					name: "C++",
-					url: "/archive/?category=C++",
-					icon: "material-symbols:folder-outline-rounded",
-				},
-			],
-		},
+		LinkPresets.Categories,
 		{
 			name: "状态监视",
 			url: "https://uptime.sssr7844.qzz.io/",
