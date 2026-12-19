@@ -1,7 +1,7 @@
 ---
 title: "Linux的未来：兼容，演进与生态重构"
 published: 2026-07-20
-description: "同学嘲笑我“恨 Windows”，指着满屋电脑质疑 Linux 桌面无望。但变化正悄然发生：安装已成傻瓜式操作，Flatpak 抹平碎片化，Steam Deck 让万款游戏跑上 Linux，国产系统进机房、WPS 原生适"
+description: "本文回应“Linux桌面不可能普及”的质疑，从安装体验、GNOME/KDE/深度桌面、Flatpak/Snap应用生态、Wine兼容层、Steam Deck与Proton游戏突破，以及国内信创政策下UOS/麒麟的增量渗透等角度，分析Linux桌面静水流深的变化。作者认为Linux不会简单替代Windows，而是成为更干净、可控、适合旧电脑与教育场景的平等选择，并讨论兼容性、可发展性与生态迁移。适合关注Linux桌面发展、开源生态与国产操作系统趋势的读者。"
 tags: ["Linux", "论述"]
 category: "自由开源"
 draft: false
