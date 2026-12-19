@@ -1,7 +1,7 @@
 ---
 title: "Nyarch Linux体验"
 published: 2026-03-16
-description: "颜值与稳定并存的「半滚动」Arch，开箱即用自带半透明 ACG 美学。核心与源分离，项目停更系统也能继续滚，告别滚挂焦虑。配上 AUR 与 Amber 双软件源生态，Fcitx5 一把梭，主力机服役中，真香。"
+description: "本文分享 Nyarch Linux 的使用体验。这是一款基于 Arch、采用 GNOME 桌面的 ACG 风格发行版，界面美观并带半透明效果，预装组件较多，开箱即用。其半滚动更新机制将核心组件与 Arch 官方源分开管理，可通过 NyarchUpdater 升级，兼顾 Arch 的灵活性与日常稳定性。文章还介绍软件安装思路，如 AUR 与星火 APM，以及 Fcitx5 中文输入法配置，并称其为作者目前的主力系统。适合喜欢高颜值、开箱即用又不想放弃 Arch 生态的用户参考。"
 tags: ["Linux"]
 category: "自由开源"
 draft: false
