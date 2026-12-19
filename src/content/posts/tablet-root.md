@@ -1,7 +1,7 @@
 ---
 title: "廉价平板折腾记"
 published: 2026-07-28
-description: "几块钱买的“安卓8.1”平板，到手却是安卓4伪装的无标神机。Fastboot黑屏、ADB命令阉割、Bootloader焊死，连浏览器都得靠系统自带解析器苟活。跑分吊打同期安卓4机型，却只能跑MC 0.5.0和老版B站。这"
+description: "本文记录一台几块钱二手廉价平板的折腾过程：开机显示安卓8.1，实际却是安卓4，软件生态严重受限，只能借助WebArchive寻找旧版B站终端、腾讯手机管家和Minecraft PE等应用，浏览器兼容问题尤其突出。硬件层面尝试fastboot与adb时发现屏幕黑屏、命令大量缺失，设备并非标准Android设计，Bootloader也无法解锁，但跑分在同期安卓4设备中尚可。适合想了解廉价平板改造、旧安卓软件兼容、fastboot/adb限制与Root可行性的读者，也提醒这类设备更适合看视频和尝鲜折腾。"
 tags: ["Android", "Linux", "Root", "平板", "改造"]
 category: "改造"
 draft: false
