@@ -1,7 +1,7 @@
 ---
 title: "QwenPaw使用体验（外加白嫖服务器）"
 published: 2026-08-19
-description: "QwenPaw：免费云端Agent还能白嫖阿里云ECS？实测挂载QQ/微信当机器人、跑定时任务，免费模型虽弱但可接自定义API。4G内存、30G SSD、双铂金线程，却无公网IP、疑似套壳容器、SSH需CF隧道、48h休眠"
+description: "本文分享 QwenPaw 云端 Agent 的使用体验与“白嫖服务器”实践。QwenPaw 支持正常对话、自定义模型和 API、兼容 OpenClaw 的 skill，并可挂载到微信、QQ，设置定时任务；但微信受 API 限制收不到主动消息，QQ 则可作为群机器人使用。免费服务器 48 小时不用会自动休眠，需每天创建 Agent 类型任务保活；获取 SSH 后因无公网 IP 需借助 Cloudflare 隧道连接，配置为阿里云海外 ECS、Debian 12、2 线程 Xeon、4GB 内存和 30GB SSD，且无法使用 Docker、创建虚拟网卡或获得 CAP_NEW_RAW 权限。作者认为它更适合作为 Agent 和 QQ 机器人，免费服务器价值有限，但值得一试。"
 tags: ["Agent", "AI", "QwenPaw"]
 category: "改造"
 draft: false
