@@ -1,7 +1,7 @@
 ---
 title: "Fcitx5的Wayland兼容问题解决"
 published: 2026-07-02
-description: "Wayland成主流，Fcitx5却频频“掉链子”：候选框飘忽、快捷键失灵、Electron/Qt/GTK应用集体哑火、XWayland程序寸步难行。 核心往往只差那几行环境变量、一个启动参数、或是GLFW/IBus"
+description: "本文介绍 Linux Wayland 桌面下 Fcitx5 输入法兼容性问题的解决方法，涵盖候选框不跟随光标、浏览器/IDE/Electron 应用无法切换中文、XWayland 程序无法输入等常见表现。文章说明需安装 fcitx5-gtk、fcitx5-qt 等模块，正确设置 GTK_IM_MODULE、QT_IM_MODULE、XMODIFIERS、SDL_IM_MODULE 和 GLFW_IM_MODULE 环境变量，并给出 KDE Plasma、GNOME、Chromium/Electron、终端与 Wine 应用的针对性配置，最后可用 fcitx5-diagnose 排查。适合在 Wayland 下使用 Fcitx5 的 Linux 用户参考。"
 tags: ["Linux", "兼容"]
 category: "兼容性"
 draft: false
