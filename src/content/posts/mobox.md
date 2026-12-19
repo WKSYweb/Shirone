@@ -1,7 +1,7 @@
 ---
 title: "Mobox兼容层"
 published: 2026-07-08
-description: "想在手机上跑Windows游戏？Mobox把Box64、Wine、DXVK/VirGL全塞进安卓里了。 傻瓜式安装，存储直通Z盘，绑核改环境变量全能调。 别怕X11开局卡，放置几天丝滑如丝。 打破生态壁垒，你"
+description: "本文介绍 Mobox 兼容层：它专为在 Android 手机上运行 Windows 程序而设计，内置 Box64、Wine、VirGL/DXVK 等转译组件，把 Windows 指令与 DirectX 调用转换到 ARM 和 OpenGL/Vulkan 环境。文章说明安装基本按官方步骤即可，并提醒初次使用 X11 可能卡顿、手机存储挂载在 Z:/home/storage/shared，还可通过安装 Wine Mono、绑定 CPU 核心、切换 VirGL 版本和调整环境变量来优化兼容性。适合想在安卓手机上体验 Windows 游戏或软件的读者参考。"
 tags: ["Android", "Linux", "兼容"]
 category: "兼容性"
 draft: false
