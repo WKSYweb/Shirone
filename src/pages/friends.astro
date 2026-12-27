@@ -5,6 +5,7 @@ import MainGridLayout from "@layouts/MainGridLayout.astro";
 import { resolveI18nText } from "@utils/i18n-utils";
 import { friendsConfig } from "@/config/friendsConfig";
 import { getFriendsList } from "../data/friends";
+import CommentSection from "@components/organisms/comment/CommentSection.astro";
 
 if (!friendsConfig.enable) {
 	return Astro.redirect("/404/");
