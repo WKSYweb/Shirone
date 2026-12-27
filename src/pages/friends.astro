@@ -5,26 +5,59 @@ import MainGridLayout from "@layouts/MainGridLayout.astro";
 import { resolveI18nText } from "@utils/i18n-utils";
 import { friendsConfig } from "@/config/friendsConfig";
 import { getFriendsList } from "../data/friends";
-import CommentSection from "@components/organisms/comment/CommentSection.astro";
 
 if (!friendsConfig.enable) {
-	return Astro.redirect("/404/");
+    return Astro.redirect("/404/");
 }
 
 const pageTitle = resolveI18nText(friendsConfig.title, I18nKey.friends);
 const pageDescription = resolveI18nText(
-	friendsConfig.description,
-	I18nKey.friendsBanner,
+    friendsConfig.description,
+    I18nKey.friendsBanner,
 );
 ---
 
 <MainGridLayout title={pageTitle} description={pageDescription} page="friends">
-	<FriendSection
-		friends={getFriendsList()}
-		title={pageTitle}
-		subtitle={pageDescription}
-		pageSize={friendsConfig.pageSize}
-		client:visible
-	/>
-	<CommentSection />
+    <FriendSection
+        friends={getFriendsList()}
+        title={pageTitle}
+        subtitle={pageDescription}
+        pageSize={friendsConfig.pageSize}
+        client:visible
+    />
+
+    {/* Twikoo 评论区容器 */}
+    <div id="tcomment" class="mt-8"></div>
+
+    <script is:inline src="https://cdn.jsdelivr.net/npm/twikoo@1.7.19/dist/twikoo.all.min.js"></script>
+    <script is:inline>
+        (function () {
+            let twikooInited = false;
+
+            function initTwikoo() {
+                if (typeof twikoo === "undefined" || twikooInited) return;
+                const el = document.getElementById("tcomment");
+                if (!el) return;
+                twikooInited = true;
+                twikoo.init({
+                    envId: "https://twikoo.sssr7844.qzz.io", // 替换为你的 envId
+                    el: "#tcomment",
+                    lang: "zh-CN",
+                });
+            }
+
+            // 首次加载
+            if (document.readyState === "complete") {
+                initTwikoo();
+            } else {
+                window.addEventListener("load", initTwikoo);
+            }
+
+            // 兼容 View Transitions / Swup 路由切换
+            document.addEventListener("astro:page-load", function () {
+                twikooInited = false;
+                initTwikoo();
+            });
+        })();
+    </script>
 </MainGridLayout>
