@@ -14,8 +14,7 @@ jobs:
       - name: Setup pnpm and Node.js
         uses: pnpm/setup@v1
         with:
-          version: 11
-          runtime: node@26  # 精确指定版本；若只需 26.x 可写 node@26
+          
           cache: true
           # install: true 是默认值，会自动执行 pnpm install
 
