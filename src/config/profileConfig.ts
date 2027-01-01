@@ -28,14 +28,9 @@ export const profileConfig: ProfileConfig = withUserConfig("profile", {
 			url: "https://github.com/WKSYweb/",
 		},
 		{
-			name: "网盘",
-			icon: "material-symbols:cloud-outline",
-			url: "https://pan.sssr7844.cc.cd/",
-		},
-		{
 			name: "个人主页",
 			icon: "material-symbols:account-circle-outline",
-			url: "https://me.sssr7844.cc.cd/",
+			url: "https://me.sssr7844.qzz.io/",
 		},
 		{
 			name: "RSS",
