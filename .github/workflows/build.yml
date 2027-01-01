@@ -1,0 +1,13 @@
+- name: Push dist to separate repo
+  env:
+    TARGET_PAT: ${{ secrets.DIST_REPO_PAT }}
+  run: |
+    cd dist
+    git init
+    git checkout -b main
+    git config user.name "Actions Bot"
+    git config user.email "actions@github.com"
+    git add .
+    git commit -m "Deploy from ${{ github.sha }}"
+    git remote add target https://x-access-token:${{ secrets.DIST_REPO_PAT }}@github.com/<你>/astro-dist.git
+    git push target main --force
