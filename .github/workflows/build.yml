@@ -9,20 +9,18 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - name: Setup pnpm and Node.js
+        uses: pnpm/setup@v1
         with:
-          node-version: 22
-          cache: npm
-
-      - name: Install
-        run: npm ci
+          version: 11
+          runtime: node@26  # 精确指定版本；若只需 26.x 可写 node@26
+          cache: true
+          # install: true 是默认值，会自动执行 pnpm install
 
       - name: Build
-        run: npm run build
+        run: pnpm run build
 
       - name: Push dist to dist repo
         env:
