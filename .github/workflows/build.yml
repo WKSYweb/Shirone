@@ -1,13 +1,38 @@
-- name: Push dist to separate repo
-  env:
-    TARGET_PAT: ${{ secrets.DIST_REPO_PAT }}
-  run: |
-    cd dist
-    git init
-    git checkout -b main
-    git config user.name "Actions Bot"
-    git config user.email "actions@github.com"
-    git add .
-    git commit -m "Deploy from ${{ github.sha }}"
-    git remote add target https://x-access-token:${{ secrets.DIST_REPO_PAT }}@github.com/<你>/astro-dist.git
-    git push target main --force
+name: Build and Push dist
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Push dist to dist repo
+        env:
+          TARGET_PAT: ${{ secrets.DIST_REPO_PAT }}
+        run: |
+          cd dist
+          git init -b main
+          git config user.name "Actions Bot"
+          git config user.email "actions@github.com"
+          git add .
+          git commit -m "Deploy from ${{ github.sha }}"
+          git remote add target "https://x-access-token:${TARGET_PAT}@github.com/<owner>/astro-dist.git"
+          git push target main --force
