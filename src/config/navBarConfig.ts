@@ -157,7 +157,7 @@ const defaultNavBarConfig: NavBarConfig = {
 				LinkPresets.About,
 				{
 					name: "个人主页",
-					url: "https://me.sssr7844.cc.cd/",
+					url: "https://me.sssr7844.qzz.io/",
 					icon: "material-symbols:account-circle-outline",
 					external: true,
 				},
