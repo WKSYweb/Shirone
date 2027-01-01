@@ -29,7 +29,7 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 	},
 	lang: "zh_CN", // Language code, e.g. 'en', 'zh_CN', 'ja', etc.
 	// IANA time zone for precise post and moment timestamps. It is independent of lang.
-	timeZone: "Asia/Shanghai",
+	timeZone: "Asia/Hong_Kong",
 	themeColor: {
 		hue: 315, // Default hue 0-360. 站点设计默认粉紫（偏二次元）；262 紫 / 345 粉 也可选
 		fixed: false, // Hide the theme color picker for visitors
@@ -68,7 +68,13 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 				"assets/images/banner/desktop/8.webp",
 				"assets/images/banner/desktop/9.webp",
 			],
-			mobile: ["assets/images/banner/mobile/1.webp"],
+			mobile: [
+				"assets/images/banner/mobile/1.webp",
+				"assets/images/banner/mobile/2.webp",
+				"assets/images/banner/mobile/3.webp",
+				"assets/images/banner/mobile/4.webp",
+				"assets/images/banner/mobile/5.webp",
+			],
 		},
 		// 图片裁切焦点："top"、"center" 或 "bottom"。
 		position: "center",
