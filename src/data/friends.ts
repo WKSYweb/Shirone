@@ -1,10 +1,6 @@
 import type { LocalizedOverrides } from "../types/localizedContent.ts";
 /**
- * 友情链接数据配置（结构与 Mizuki 同款，便于互相迁移）。
- * 用于管理友情链接页面的数据：src/pages/friends.astro → organisms/FriendSection。
- *
- * 添加友链：在 friendsData 中追加一项即可，页面 / 筛选标签自动生成。
- * tags 会聚合为页面顶部的筛选 chip（OR 命中：选中多个标签时命中任一即显示）。
+ * 友情链接数据（WKSYweb 个人友链）+ 上游 localization 类型兼容。
  */
 export interface FriendItem {
 	i18n?: LocalizedOverrides;
@@ -18,67 +14,79 @@ export interface FriendItem {
 
 import { localizeItems } from "../i18n/localized-content.ts";
 
-// 友情链接数据
 export const friendsData: FriendItem[] = [
 	{
 		id: 1,
-		title: "Mizuki",
-		imgurl: "https://avatars.githubusercontent.com/u/225602409?v=4&s=640",
-		desc: "Another Fuwari-based blog theme with docs",
-		siteurl: "https://mizuki.mysqil.com",
-		tags: ["Blog", "Theme"],
-		i18n: {
-			zh_CN: {
-				desc: "另一个基于 Fuwari 的博客主题，附完整文档",
-				tags: ["博客", "主题"],
-			},
-			ja: {
-				desc: "ドキュメント付きの Fuwari ベースのもう一つのブログテーマ",
-				tags: ["ブログ", "テーマ"],
-			},
-		},
+		title: "AZERL7 的博客",
+		imgurl:
+			"https://cravatar.cn/avatar/50ce448deff6186c5cef3edc6f63211056de2e313a2a7c2be1f8980155caf709?s=192&d=retro&r=g",
+		desc: "a litle world for you",
+		siteurl: "https://blog.azerl7.dpdns.org",
+		tags: ["技术之最"],
 	},
 	{
 		id: 2,
-		title: "Astro",
-		imgurl: "https://avatars.githubusercontent.com/u/44914786?v=4&s=640",
-		desc: "The web framework for content-driven websites",
-		siteurl: "https://astro.build",
-		tags: ["Framework"],
-		i18n: {
-			zh_CN: { desc: "面向内容驱动网站的 Web 框架", tags: ["框架"] },
-			ja: {
-				desc: "コンテンツ駆動のウェブサイト向け Web フレームワーク",
-				tags: ["フレームワーク"],
-			},
-		},
+		title: "Norcleeh's Site",
+		imgurl: "https://nocp.space/static/icon.png",
+		desc: "由一条咸鱼搭建的网站",
+		siteurl: "https://nocp.space/",
+		tags: ["技术之最"],
 	},
 	{
 		id: 3,
-		title: "Material 3",
-		imgurl: "https://avatars.githubusercontent.com/u/19478152?v=4&s=640",
-		desc: "Material Design 3 — the next generation of Material Design",
-		siteurl: "https://m3.material.io",
-		tags: ["Design"],
-		i18n: {
-			zh_CN: {
-				desc: "Material Design 3——下一代 Material Design",
-				tags: ["设计"],
-			},
-			ja: {
-				desc: "Material Design 3 — 次世代の Material Design",
-				tags: ["デザイン"],
-			},
-		},
+		title: "居正博客",
+		imgurl: "https://blog.skyju.cc/img/avatar_hu_de1ebe2aa3f5e67d.jpg",
+		desc: "大道至简",
+		siteurl: "https://blog.skyju.cc/",
+		tags: ["技术之最"],
+	},
+	{
+		id: 4,
+		title: "星河避难所",
+		imgurl: "https://cdn.hejunjie.life/avatar.jpg",
+		desc: "写代码，也写自己",
+		siteurl: "https://hejunjie.life/",
+		tags: ["技术之最"],
+	},
+	{
+		id: 5,
+		title: "冷汐的杂货铺",
+		imgurl: "https://lengxiqwq.com/avatar-256.webp",
+		desc: "你好谢谢小笼包再见",
+		siteurl: "https://lengxiqwq.com",
+		tags: ["新锐之火"],
+	},
+	{
+		id: 6,
+		title: "桜鵞のすみか",
+		imgurl: "https://retmon.cc/pic/head.jpg",
+		desc: "开源未来！",
+		siteurl: "https://retmon.cc",
+		tags: ["新锐之火"],
+	},
+	{
+		id: 7,
+		title: "热忠于的博客",
+		imgurl: "https://zooyoo.top/img/l.webp",
+		desc: "一隅书斋，半盏清欢",
+		siteurl: "https://zooyoo.top/",
+		tags: ["新锐之火"],
+	},
+	{
+		id: 8,
+		title: "HJZ的博客",
+		imgurl:
+			"https://blog.hjz0713.cn/wp-content/uploads/2026/08/1787393316-87_avatar_middle.jpg",
+		desc: "HJZ的个人博客",
+		siteurl: "https://blog.hjz0713.cn/",
+		tags: ["新锐之火"],
 	},
 ];
 
-// 获取所有友情链接数据（稳定顺序，测试可复现）
 export function getFriendsList(locale?: string): FriendItem[] {
 	return localizeItems(friendsData, locale);
 }
 
-// 获取随机排序的友情链接数据（避免固定排序，按需使用）
 export function getShuffledFriendsList(locale?: string): FriendItem[] {
 	const shuffled = [...localizeItems(friendsData, locale)];
 	for (let i = shuffled.length - 1; i > 0; i--) {
