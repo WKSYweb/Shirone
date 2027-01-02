@@ -1,16 +1,61 @@
 ---
-import { getActiveLocaleCode, getSiteLocalization } from "@i18n/current";
-import { getRootRedirectPath } from "@i18n/localization";
-import FriendsPage from "@layouts/pages/FriendsPage.astro";
+import FriendSection from "@components/organisms/FriendSection.svelte";
+import I18nKey from "@i18n/i18nKey";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { resolveI18nText } from "@utils/i18n-utils";
 import { friendsConfig } from "@/config/friendsConfig";
+import { getFriendsList } from "../data/friends";
 
 if (!friendsConfig.enable) {
-	return Astro.redirect("/404/");
+    return Astro.redirect("/404/");
 }
 
-const localization = getSiteLocalization();
-const redirect = getRootRedirectPath(localization, "/friends/");
-if (redirect) return Astro.redirect(redirect);
+const pageTitle = resolveI18nText(friendsConfig.title, I18nKey.friends);
+const pageDescription = resolveI18nText(
+    friendsConfig.description,
+    I18nKey.friendsBanner,
+);
 ---
 
-<FriendsPage locale={getActiveLocaleCode()} />
+<MainGridLayout title={pageTitle} description={pageDescription} page="friends">
+    <FriendSection
+        friends={getFriendsList()}
+        title={pageTitle}
+        subtitle={pageDescription}
+        pageSize={friendsConfig.pageSize}
+        client:visible
+    />
+
+    {/* Twikoo 评论区容器 */}
+    <div id="tcomment" class="mt-8"></div>
+
+    <script is:inline src="https://cdn.jsdelivr.net/npm/twikoo@1.7.19/dist/twikoo.all.min.js"></script>
+    <script is:inline>
+        (function () {
+            let twikooInited = false;
+
+            function initTwikoo() {
+                if (typeof twikoo === "undefined" || twikooInited) return;
+                const el = document.getElementById("tcomment");
+                if (!el) return;
+                twikooInited = true;
+                twikoo.init({
+                    envId: "https://twikoo.sssr7844.qzz.io",
+                    el: "#tcomment",
+                    path: location.pathname,
+                });
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", initTwikoo);
+            } else {
+                initTwikoo();
+            }
+
+            document.addEventListener("astro:page-load", function () {
+                twikooInited = false;
+                initTwikoo();
+            });
+        })();
+    </script>
+</MainGridLayout>
