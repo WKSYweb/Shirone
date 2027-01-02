@@ -6,6 +6,14 @@ import shirone from "./src/integration/index.ts";
 // all come from `src/integration/` and `src/config/integrationsConfig.ts`.
 // Do not re-add per-mode config here — update `src/config/` so both modes
 // stay in lockstep (see `src/config/README.md`).
+// astro.config.mjs
+
+
 export default defineConfig({
 	integrations: [shirone()],
+	image: {
+    service: {
+      entrypoint: 'astro/assets/services/noop',
+    },
+  },
 });
